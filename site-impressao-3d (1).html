@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>hatr 3D studio – Impressão 3D</title>
+<meta name="claude:search" content="Site de loja de impressão 3D em português. O visitante vê um catálogo de peças já impressas e envia um pedido de cotação, que abre uma conversa no WhatsApp. Também permite enviar o próprio modelo 3D para impressão e tem uma seção com link para modelos do MakerWorld. Visual minimalista em preto e branco, com fundo animado de linhas e cubos 3D em movimento.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#0a0a0a;--mut:#555;--ac:#0a0a0a;--ac2:#333;--bd:#d4d4d4;--ok:#0a0a0a;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.w{max-width:1050px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:18px}.logo span{color:var(--ac)}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ac2)}.btn.wa{background:var(--ok)}.btn.sm{padding:8px 14px;font-size:14px}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ac)}@media(max-width:620px){nav{display:none}}
+.mw{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.mw .t{flex:1;min-width:240px}.mw h3{margin:0 0 6px}.mw p{margin:0 0 6px;color:var(--mut);font-size:15px}.mw .ic{font-size:48px;filter:grayscale(1)}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:0 0 14px}
+.hero h1 em{font-style:normal;background:#0a0a0a;color:#fff;padding:0 .25em}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 24px;font-size:17px}
+h2{font-size:26px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 24px}
+section{padding:36px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:130px;display:flex;align-items:center;justify-content:center;font-size:56px;filter:grayscale(1);background:linear-gradient(135deg,#ececec,#fafafa)}
+.card .b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.tag{font-size:12px;color:var(--ac);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:16px}.step p{margin:0;color:var(--mut);font-size:14px}
+form{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;display:grid;gap:14px;max-width:640px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:11px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
+textarea{min-height:90px;resize:vertical}
+.note{font-size:13px;color:var(--mut);margin:0}
+footer{border-top:1px solid var(--bd);padding:24px 0;text-align:center;color:var(--mut);font-size:14px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);filter:grayscale(1)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header><div class="w"><div class="logo">hatr 3D studio</div>
+<nav><a href="#catalogo">Catálogo</a><a href="#modelos">Modelos 3D</a><a href="#cotacao">Cotação</a></nav>
+<a class="btn sm wa" id="topwa" href="#" target="_blank" rel="noopener">WhatsApp</a></div></header>
+
+<main>
+<div class="w hero">
+<h1>Peças impressas em 3D, <em>prontas para você</em></h1>
+<p>Compre projetos já impressos ou peça uma cotação sob medida. O atendimento é direto pelo WhatsApp.</p>
+<a class="btn" href="#cotacao">Pedir cotação</a>
+</div>
+
+<section id="catalogo"><div class="w">
+<h2>Catálogo</h2><p class="sub">Alguns projetos já impressos. Não achou o que procura? Peça um projeto personalizado.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="modelos"><div class="w">
+<h2>Modelos 3D</h2><p class="sub">Escolha um modelo pronto ou envie o seu. Nós imprimimos.</p>
+<div class="mw"><div class="ic">🧩</div><div class="t"><h3>Explore milhares de modelos no MakerWorld</h3>
+<p>Encontrou um modelo que gostou? Copie o link e cole no formulário de cotação abaixo.</p>
+<p>Já tem o seu próprio arquivo (STL, 3MF)? É só enviar pelo WhatsApp depois de pedir a cotação.</p></div>
+<a class="btn" href="https://makerworld.com/pt/3d-models" target="_blank" rel="noopener">Ver modelos no MakerWorld</a></div>
+</div></section>
+
+<section><div class="w">
+<h2>Como funciona</h2><p class="sub">Simples e sem burocracia.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Escolha ou descreva</h3><p>Selecione uma peça do catálogo, um modelo do MakerWorld ou envie o seu arquivo.</p></div>
+<div class="step"><b>2</b><h3>Envie pelo WhatsApp</h3><p>O formulário abre a conversa com todos os dados já preenchidos.</p></div>
+<div class="step"><b>3</b><h3>Receba a cotação</h3><p>Respondemos com valor e prazo. Aprovou, é só confirmar.</p></div>
+</div></div></section>
+
+<section id="cotacao"><div class="w">
+<h2>Solicite sua cotação</h2><p class="sub">Preencha e você será levado ao WhatsApp com a mensagem pronta.</p>
+<form id="f">
+<div class="row">
+<label>Seu nome<input id="nome" required placeholder="Nome"></label>
+<label>Peça / projeto<input id="peca" required placeholder="Ex.: suporte de celular"></label>
+</div>
+<div class="row">
+<label>Material<select id="mat"><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU (flexível)</option><option>Não sei, me ajudem</option></select></label>
+<label>Quantidade<input id="qtd" type="number" min="1" value="1"></label>
+</div>
+<div class="row">
+<label>Cor<input id="cor" placeholder="Ex.: preto"></label>
+<label>Tamanho aproximado<input id="tam" placeholder="Ex.: 10 x 5 x 3 cm"></label>
+</div>
+<label>Link do modelo (opcional)<input id="link" type="url" placeholder="Cole aqui o link do MakerWorld ou de outro site"></label>
+<label>Detalhes<textarea id="det" placeholder="Descreva o uso, link do modelo, prazo desejado..."></textarea></label>
+<button class="btn wa" type="submit">Enviar cotação pelo WhatsApp</button>
+<p class="note">Se tiver arquivo STL, 3MF ou fotos, envie na conversa do WhatsApp depois de enviar este pedido.</p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="w">hatr 3D studio · Atendimento via WhatsApp (11) 98969-9813</div></footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+var NUM="5511989699813";
+var items=[
+["🧰","Organizador de mesa","Porta-canetas e clipes para deixar a mesa em ordem.","Organização"],
+["📱","Suporte de celular","Ajustável, firme e compatível com a maioria dos aparelhos.","Acessórios"],
+["🪴","Vaso decorativo","Design geométrico, ótimo para suculentas.","Decoração"],
+["🎧","Suporte de headset","Deixa o fone sempre à mão sem ocupar espaço.","Acessórios"],
+["🐱","Estatueta personalizada","Miniaturas e brindes sob encomenda.","Presentes"],
+["🔧","Peça de reposição","Encaixes, botões e engrenagens sob medida.","Sob medida"]];
+var g=document.getElementById("grid");
+items.forEach(function(it){
+ var d=document.createElement("div");d.className="card";
+ d.innerHTML='<div class="ph">'+it[0]+'</div><div class="b"><span class="tag">'+it[3]+'</span><h3>'+it[1]+'</h3><p>'+it[2]+'</p><button class="btn sm" type="button">Cotar esta peça</button></div>';
+ d.querySelector("button").onclick=function(){document.getElementById("peca").value=it[1];location.hash="cotacao";document.getElementById("nome").focus();};
+ g.appendChild(d);
+});
+var hi=encodeURIComponent("Olá! Gostaria de fazer uma cotação de impressão 3D.");
+["topwa","fab"].forEach(function(id){document.getElementById(id).href="https://wa.me/"+NUM+"?text="+hi;});
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim();};
+ var m="Olá! Gostaria de uma cotação:\n\n*Nome:* "+v("nome")+"\n*Peça:* "+v("peca")+"\n*Material:* "+v("mat")+"\n*Quantidade:* "+v("qtd")+
+ (v("link")?"\n*Link do modelo:* "+v("link"):"")+(v("cor")?"\n*Cor:* "+v("cor"):"")+(v("tam")?"\n*Tamanho:* "+v("tam"):"")+(v("det")?"\n*Detalhes:* "+v("det"):"");
+ window.open("https://wa.me/"+NUM+"?text="+encodeURIComponent(m),"_blank");
+});
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2);
+var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+var E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+var K=[{px:.14,py:.28,s:40,a:0,b:0,da:.006,db:.009},{px:.86,py:.55,s:58,a:1,b:2,da:.005,db:.007},{px:.32,py:.85,s:30,a:2,b:1,da:.008,db:.005}];
+function rs(){W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+var n=Math.min(150,Math.round(W*H/15000));P=[];
+for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+if(still)f(0);}
+function f(t){
+x.clearRect(0,0,W,H);
+var i,j,p,q,d;
+for(i=0;i<P.length;i++){p=P[i];
+if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}
+x.lineWidth=1;
+for(i=0;i<P.length;i++){p=P[i];
+for(j=i+1;j<P.length;j++){q=P[j];d=Math.hypot(p.x-q.x,p.y-q.y);
+if(d<130){x.strokeStyle='rgba(0,0,0,'+(.18*(1-d/130)).toFixed(3)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}}
+x.fillStyle='rgba(0,0,0,.4)';
+for(i=0;i<P.length;i++){p=P[i];x.beginPath();x.arc(p.x,p.y,1.7,0,6.2832);x.fill();}
+x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1.2;
+K.forEach(function(k){
+if(!still){k.a+=k.da;k.b+=k.db;}
+var cx=k.px*W+Math.sin(t/2500+k.px*9)*18,cy=k.py*H+Math.cos(t/3000+k.py*9)*18;
+var ca=Math.cos(k.a),sa=Math.sin(k.a),cb=Math.cos(k.b),sb=Math.sin(k.b);
+var pts=V.map(function(v){var X=v[0]*cb+v[2]*sb,Z=-v[0]*sb+v[2]*cb,Y=v[1]*ca-Z*sa;return [cx+X*k.s,cy+Y*k.s];});
+E.forEach(function(e){x.beginPath();x.moveTo(pts[e[0]][0],pts[e[0]][1]);x.lineTo(pts[e[1]][0],pts[e[1]][1]);x.stroke();});
+});
+if(!still)requestAnimationFrame(f);}
+rs();if(!still)requestAnimationFrame(f);
+window.addEventListener('resize',rs);
+})();
+</script>
+</body>
+</html>
